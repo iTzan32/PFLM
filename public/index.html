@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadios de fútbol</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+    <style>
+      [v-cloak] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" v-cloak>
+      <header>
+        <nav>
+          <a href="#/estadis" class="brand">
+            <span>Estadios de fútbol</span>
+          </a>
+          <div class="menu">
+            <a href="#/estadis">Estadios</a>
+            <a href="#/equips">Equipos</a>
+            <a href="#/competicions">Competiciones</a>
+          </div>
+        </nav>
+      </header>
+
+      <main style="padding: 5rem 1rem 2rem;">
+        <p v-if="error">{{ error }}</p>
+
+        <section v-if="vista === 'estadios'">
+          <h1>Lista de estadios</h1>
+          <p>
+            <button type="button" @click="navegar('estadis/nou')">
+              Nuevo estadio
+            </button>
+          </p>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Descripción</th>
+                  <th>Aforo</th>
+                  <th>Equipo</th>
+                  <th>Competición</th>
+                  <th>Imagen</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="estadio in estadios" :key="estadio.ID">
+                  <td>{{ estadio.ID }}</td>
+                  <td>{{ estadio.NOM }}</td>
+                  <td>{{ estadio.DESCRIPCIO }}</td>
+                  <td>{{ estadio.AFORAMENT }}</td>
+                  <td>{{ estadio.EQUIP_NOM }}</td>
+                  <td>{{ estadio.COMPETICIO_NOM }}</td>
+                  <td>
+                    <img
+                      :src="imagenEstadio(estadio.IMATGE)"
+                      :alt="'Imagen de ' + estadio.NOM"
+                      @error="usarImagenPorDefecto"
+                      width="70"
+                    >
+                  </td>
+                  <td>
+                    <button type="button" @click="modificarEstadio(estadio.ID)">
+                      Modificar
+                    </button>
+                    <button type="button" @click="eliminarEstadio(estadio.ID)">
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section v-else-if="vista === 'equipos'">
+          <h1>Lista de equipos</h1>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>COMPETICIO_ID</th>
+                <th>Competición</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="equipo in equipos" :key="equipo.ID">
+                <td>{{ equipo.ID }}</td>
+                <td>{{ equipo.NOM }}</td>
+                <td>{{ equipo.COMPETICIO_ID }}</td>
+                <td>{{ equipo.COMPETICIO_NOM }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section v-else-if="vista === 'competiciones'">
+          <h1>Lista de competiciones</h1>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="competicion in competiciones" :key="competicion.ID">
+                <td>{{ competicion.ID }}</td>
+                <td>{{ competicion.NOM }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section v-else-if="vista === 'nuevo-estadio'">
+          <h1>Nuevo estadio</h1>
+          <form @submit.prevent="guardarNuevoEstadio">
+            <label>
+              Nombre
+              <input type="text" v-model="formulario.NOM" required>
+            </label>
+            <label>
+              Descripción
+              <textarea v-model="formulario.DESCRIPCIO"></textarea>
+            </label>
+            <label>
+              Aforo
+              <input type="number" v-model.number="formulario.AFORAMENT" required>
+            </label>
+            <label>
+              Equipo
+              <select v-model.number="formulario.EQUIP_ID" required>
+                <option value="">Selecciona un equipo</option>
+                <option
+                  v-for="equipo in equipos"
+                  :key="equipo.ID"
+                  :value="equipo.ID"
+                >
+                  {{ equipo.NOM }}
+                </option>
+              </select>
+            </label>
+            <label>
+              Imagen
+              <input
+                type="text"
+                v-model="formulario.IMATGE"
+                placeholder="default.svg o https://..."
+              >
+            </label>
+            <button type="submit">Guardar</button>
+            <button type="button" @click="navegar('estadis')">Cancelar</button>
+          </form>
+        </section>
+
+        <section v-else-if="vista === 'modificar-estadio'">
+          <h1>Modificar estadio</h1>
+          <form @submit.prevent="guardarCambios">
+            <label>
+              Nombre
+              <input type="text" v-model="formulario.NOM" required>
+            </label>
+            <label>
+              Descripción
+              <textarea v-model="formulario.DESCRIPCIO"></textarea>
+            </label>
+            <label>
+              Aforo
+              <input type="number" v-model.number="formulario.AFORAMENT" required>
+            </label>
+            <label>
+              Equipo
+              <select v-model.number="formulario.EQUIP_ID" required>
+                <option value="">Selecciona un equipo</option>
+                <option
+                  v-for="equipo in equipos"
+                  :key="equipo.ID"
+                  :value="equipo.ID"
+                >
+                  {{ equipo.NOM }}
+                </option>
+              </select>
+            </label>
+            <label>
+              Imagen
+              <input
+                type="text"
+                v-model="formulario.IMATGE"
+                placeholder="default.svg o https://..."
+              >
+            </label>
+            <button type="submit">Guardar cambios</button>
+            <button type="button" @click="navegar('estadis')">Cancelar</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/spa.js"></script>
+  </body>
+</html>

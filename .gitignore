@@ -1,0 +1,4 @@
+node_modules/
+ciutats.sqlite
+estadis.sqlite
+.DS_Store

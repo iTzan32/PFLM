@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+  <rect width="240" height="160" fill="#e8eef3"/>
+  <ellipse cx="120" cy="78" rx="95" ry="58" fill="#526b7c"/>
+  <ellipse cx="120" cy="78" rx="76" ry="42" fill="#d7e1e8"/>
+  <rect x="68" y="52" width="104" height="52" rx="2" fill="#69a96b"/>
+  <path d="M120 52v52M68 78h104" stroke="#f5f7f2" stroke-width="2"/>
+  <circle cx="120" cy="78" r="9" fill="none" stroke="#f5f7f2" stroke-width="2"/>
+  <path d="M68 66h13v24H68M172 66h-13v24h13" fill="none" stroke="#f5f7f2" stroke-width="2"/>
+  <text x="120" y="150" fill="#526b7c" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">
+    Imagen de estadio
+  </text>
+</svg>
