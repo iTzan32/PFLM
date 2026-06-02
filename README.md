@@ -10,19 +10,23 @@ La web está hecha con Vue y permite:
 
 ## Cómo arrancar el proyecto
 
-Primero hay que entrar en la carpeta:
+Si todavía no existe la carpeta del proyecto, se clona el repositorio:
 
 ```bash
-cd "/Users/izan/Documents/Proyecto Navigo Jaume/projecte-api"
+git clone https://github.com/iTzan32/PFLM.git
 ```
 
-La primera vez hay que instalar las dependencias:
+Después se entra en la carpeta y se instalan las dependencias:
 
 ```bash
+cd PFLM
 npm install
 ```
 
-Después se crea la base de datos con datos de ejemplo:
+Si la carpeta ya existe, solo hay que entrar en ella y continuar desde
+`npm install`.
+
+Se crea la base de datos con datos de ejemplo:
 
 ```bash
 npm run setup-db
